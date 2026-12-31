@@ -1,7 +1,7 @@
 {
 	"id": "loop-text",
 	"name": "Loop text",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"minAppVersion": "1.0.0",
 	"description": "Display selected note text as a full-screen scrolling marquee.",
 	"author": "alex_moons",

@@ -2,6 +2,7 @@ import { MarkdownView, Notice, Plugin } from 'obsidian';
 import {
 	LoopTextModal,
 } from './loopTextModal';
+import { renderMarkdownToPlainText } from './markdownText';
 import {
 	DEFAULT_LOOP_TEXT_SETTINGS,
 	LoopTextSettingTab,
@@ -19,7 +20,7 @@ export default class LoopTextPlugin extends Plugin {
 		this.addCommand({
 			id: 'trigger-text-loop',
 			name: 'Start looping text in note',
-			callback: () => {
+			callback: async () => {
 				const markdownView =
 					this.app.workspace.getActiveViewOfType(MarkdownView);
 				if (!markdownView) {
@@ -39,7 +40,35 @@ export default class LoopTextPlugin extends Plugin {
 					return;
 				}
 
-				new LoopTextModal(this.app, selection, this.settings).open();
+				let renderedText: string;
+				try {
+					renderedText = await renderMarkdownToPlainText(
+						this.app,
+						selection,
+						markdownView.file?.path ?? '',
+						this,
+					);
+				} catch (error: unknown) {
+					const detail =
+						error instanceof Error ? ` ${error.message}` : '';
+					new Notice(
+						`Could not render selected Markdown.${detail}`,
+					);
+					return;
+				}
+
+				if (!renderedText) {
+					new Notice(
+						'No readable text was found in the selection.',
+					);
+					return;
+				}
+
+				new LoopTextModal(
+					this.app,
+					renderedText,
+					this.settings,
+				).open();
 			},
 		});
 	}

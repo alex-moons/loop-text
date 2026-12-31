@@ -1,6 +1,6 @@
 {
 	"name": "loop-text",
-	"version": "1.0.0",
+	"version": "1.0.1",
 	"description": "Display selected note text as a full-screen scrolling marquee.",
 	"main": "main.js",
 	"type": "module",
